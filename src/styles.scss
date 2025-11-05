@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Original+Surfer&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+$background-default: #040C2A;
+$primary: #00b5cc;
+$secondary: #00d4aa;
+$hover: #00ff88;
+
+html, body { 
+  height: 100%; 
+}
+
+body { 
+  margin: 0; 
+  font-family: 'Poppins', sans-serif !important;
+  background-color: $background-default;
+  color: white;
+}
+
+.gradient-text {
+  background: linear-gradient(270deg, $secondary, $primary, $secondary);
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: animatedGradient 3s ease infinite alternate;
+}
+
+@keyframes animatedGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.mat-mdc-button {
+  &.custom-btn {
+    background-color: $primary !important;
+    color: white !important;
+    
+    &:hover {
+      background-color: $hover !important;
+      color: black !important;
+    }
+  }
+}
+
+.mat-mdc-form-field {
+  &.custom-input {
+    .mat-mdc-text-field-wrapper {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+      border: 1px solid $primary !important;
+      border-radius: 4px !important;
+    }
+    
+    .mat-mdc-form-field-label {
+      color: white !important;
+    }
+    
+    .mat-mdc-input-element {
+      color: $secondary !important;
+    }
+    
+    .mat-mdc-form-field-icon-suffix {
+      color: white !important;
+    }
+  }
+}
